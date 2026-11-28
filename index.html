@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chile Ofertas</title>
+</head>
+<body>
+  <h1>🇨🇱 Chile Ofertas 💸</h1>
+  <p>Herramienta personal para consultar y analizar ofertas de Mercado Libre Chile.</p>
+  <h2>Autorización</h2>
+  <p id="resultado">Esperando respuesta de Mercado Libre...</p>
+
+  <script>
+    const parametros = new URLSearchParams(window.location.search);
+    const codigo = parametros.get("code");
+    const error = parametros.get("error");
+
+    const resultado = document.getElementById("resultado");
+
+    if (error) {
+      resultado.textContent = "No se pudo completar la autorización.";
+    } else if (codigo) {
+      resultado.textContent = "Autorización recibida correctamente.";
+    }
+  </script>
+</body>
+</html>
